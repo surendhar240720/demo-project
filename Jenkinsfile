@@ -2,9 +2,9 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "yourimagename"
+        DOCKER_IMAGE = "surendhar2407/demo-project"
         DOCKER_TAG = "${BUILD_NUMBER}"
-        DEPLOY_SERVER = "13.127.225.75"
+        DEPLOY_SERVER = "44.199.242.86"
     }
 
     stages {
@@ -13,7 +13,7 @@ pipeline {
             steps {
                 git branch: 'main',
                     credentialsId: 'git-for-jk',
-                    url: 'https://github.com/yourrepo'
+                    url: 'https://github.com/surendhar240720/demo-project.git'
             }
         }
 
@@ -55,7 +55,7 @@ pipeline {
                         sudo docker pull ${DOCKER_IMAGE}:${DOCKER_TAG}
                         sudo docker stop novaloc93 || true
                         sudo docker rm novaloc93 || true
-                        sudo docker run -d -p 9089:9090 --name novaloc93 ${DOCKER_IMAGE}:${DOCKER_TAG}
+                        sudo docker run -d -p 9090:9090 --name novaloc93 ${DOCKER_IMAGE}:${DOCKER_TAG}
                     '
                     """
                 }
