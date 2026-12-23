@@ -55,7 +55,7 @@ pipeline {
                         sudo docker pull ${DOCKER_IMAGE}:${DOCKER_TAG}
                         sudo docker stop novaloc93 || true
                         sudo docker rm novaloc93 || true
-                        sudo docker run -d -p 9090:9090 --name novaloc93 ${DOCKER_IMAGE}:${DOCKER_TAG}
+                        sudo docker run -d -p 9090:80 --name novaloc93 ${DOCKER_IMAGE}:${DOCKER_TAG}
                     '
                     """
                 }
