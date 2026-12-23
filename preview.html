@@ -1,18 +1,15 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>Login Page</title>
-
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #e9eef5;
+            background-color: #f2f2f2;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            margin: 0;
         }
 
         .login-box {
@@ -20,78 +17,58 @@
             padding: 30px;
             width: 300px;
             border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            text-align: center;
+            box-shadow: 0 0 10px gray;
         }
 
         h2 {
+            text-align: center;
             color: #333;
         }
 
         input {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
             box-sizing: border-box;
         }
 
         button {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             background: #007bff;
             color: white;
             border: none;
-            border-radius: 5px;
             cursor: pointer;
+            margin-top: 10px;
         }
 
         button:hover {
             background: #0056b3;
-        }
-
-        a {
-            color: #007bff;
-            text-decoration: none;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="login-box">
+<div class="login-box">
+    <h2>Login</h2>
 
-        <h2>Login</h2>
+    <form onsubmit="login(event)">
+        <input type="text" placeholder="Enter Username" required>
 
-        <form onsubmit="login(event)">
-            <input type="text" id="username"
-                   placeholder="Enter Username" required>
+        <input type="password" placeholder="Enter Password" required>
 
-            <input type="password" id="password"
-                   placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+        <button type="reset">Reset</button>
+    </form>
+</div>
 
-            <button type="submit">Login</button>
-        </form>
-
-        <p>Forgot Password? <a href="#">Click Here</a></p>
-
-    </div>
-
-    <script>
-        function login(event) {
-            event.preventDefault();
-
-            let username = document.getElementById("username").value;
-            let password = document.getElementById("password").value;
-
-            if (username === "admin" && password === "12345") {
-                alert("Login Successful!");
-            } else {
-                alert("Invalid Username or Password!");
-            }
-        }
-    </script>
+<script>
+    function login(event) {
+        event.preventDefault();
+        alert("Login button clicked!");
+    }
+</script>
 
 </body>
 </html>
